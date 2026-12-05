@@ -70,6 +70,10 @@ const imageFor = (event: AgendaEvent) => availableImages?.has(event.image) ? eve
   .weekly-agenda__program { border-block-end: 1px solid var(--agenda-rule); }
   .weekly-agenda__program > li { max-inline-size: none; }
 
+  @media (width < 48rem) {
+    .weekly-agenda__inner { padding-inline: calc(var(--space-4) + var(--space-1)); }
+  }
+
   @media (min-width: 70rem) {
     .weekly-agenda__program--split {
       position: relative;
