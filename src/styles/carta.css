@@ -16,7 +16,7 @@
 
 .carta-layout {
   --carta-max: 45rem;
-  --carta-nav-height: var(--space-8);
+  --carta-nav-height: calc(var(--space-7) + var(--space-1) / 2);
   --carta-anchor-offset: var(--carta-nav-height);
 }
 
@@ -44,29 +44,62 @@
 .carta-nav a:hover { color: var(--color-agenda-ochre); }
 .carta-nav :focus-visible { outline-color: var(--color-agenda-ochre); }
 
-.carta-nav__picker {
-  display: flex;
-  flex: 1;
-  gap: var(--space-1);
-  min-inline-size: 0;
-}
+@media (width < 72rem) {
+  html:has(> .carta-page) {
+    scroll-padding-block-start: 0;
+    scroll-behavior: auto;
+  }
 
-.carta-nav__picker select,
-.carta-nav__picker button {
-  min-block-size: calc(var(--space-6) + var(--space-3));
-  padding-inline: var(--space-2);
-  border: var(--border-thin);
-  border-color: var(--color-agenda-rule);
-  border-radius: 0;
-  background: var(--carta-exterior);
-  color: inherit;
-  font: inherit;
-}
+  .carta-page > [data-site-header] { position: relative; }
 
-.carta-nav__picker select { flex: 1; min-inline-size: 0; }
+  .carta-nav {
+    inset-block-start: 0;
+    z-index: var(--z-sticky);
+    padding-inline: 0;
+  }
+
+  .carta-nav__back { display: none; }
+
+  .carta-nav__picker {
+    position: relative;
+    inline-size: 100%;
+  }
+
+  .carta-nav__picker::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: calc(var(--space-4) + var(--space-1));
+    inline-size: var(--space-2);
+    block-size: var(--space-2);
+    border-inline-end: 1px solid currentColor;
+    border-block-end: 1px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .carta-nav__picker select {
+    display: block;
+    inline-size: 100%;
+    min-block-size: var(--carta-nav-height);
+    padding-inline: calc(var(--space-4) + var(--space-1)) var(--space-7);
+    appearance: none;
+    color-scheme: dark;
+    border: 0;
+    border-radius: 0;
+    background: var(--carta-exterior);
+    color: inherit;
+    font: inherit;
+  }
+
+  .carta-nav__picker select:focus-visible { outline-offset: -3px; }
+
+  .carta__heading { scroll-margin-block-start: var(--carta-anchor-offset); }
+}
 
 @media (min-width: 72rem) {
   .carta-layout {
+    --carta-nav-height: var(--space-8);
     --carta-anchor-offset: 0px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, var(--carta-max)) minmax(0, 1fr);
