@@ -1,0 +1,57 @@
+---
+import type { Space } from "@/types";
+
+interface Props {
+  space: Space;
+  arch?: boolean;
+  class?: string;
+}
+
+const { space, arch = false, class: className, ...rest } = Astro.props;
+---
+
+<article class:list={["space-card", { "space-card--arch": arch }, className]} {...rest}>
+  <figure class="space-card__figure">
+    <img class="space-card__media" src={space.image.src} alt={space.image.alt} decoding="async" />
+    <figcaption class="space-card__caption">
+      <span class="space-card__number">{space.number}</span>
+      <h2 class="space-card__title">{space.title}</h2>
+      <p class="space-card__description">{space.description}</p>
+    </figcaption>
+  </figure>
+</article>
+
+<style>
+  .space-card { min-width: 0; }
+  .space-card__figure, .space-card__title, .space-card__description { margin: 0; }
+
+  .space-card__media {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: var(--space-card-ratio, 3 / 4);
+    object-fit: cover;
+    background: var(--space-card-tint, var(--color-cream-200));
+  }
+
+  .space-card--arch .space-card__media {
+    border-start-start-radius: 50% 38%;
+    border-start-end-radius: 50% 38%;
+  }
+
+  .space-card__caption { padding-block-start: var(--space-3); }
+
+  .space-card__number {
+    color: var(--color-terracotta-600);
+    font: var(--font-weight-heavy) var(--fs-xs) var(--font-sans);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+  }
+
+  .space-card__title {
+    font-family: var(--font-serif);
+    font-size: var(--fs-xl);
+  }
+
+  .space-card__description { color: var(--color-text-muted); }
+</style>

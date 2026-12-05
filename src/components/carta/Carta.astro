@@ -1,0 +1,98 @@
+---
+import CartaDivider from "@/components/carta/CartaDivider.astro";
+import CartaFooter from "@/components/carta/CartaFooter.astro";
+import CartaOrnament from "@/components/carta/CartaOrnament.astro";
+import CartaSection from "@/components/carta/CartaSection.astro";
+import type { CartaCategory } from "@/types/carta";
+import { cartaOrder } from "@/utils/carta";
+import "@/styles/carta.css";
+
+interface Props {
+  categories: readonly CartaCategory[];
+}
+
+const categories = cartaOrder(Astro.props.categories);
+---
+
+<div class="carta-layout">
+  <nav class="carta-nav" aria-label="Navegación de la carta">
+    <div class="carta-nav__masthead">
+      <img src="/images/la-pirca-logo.svg" alt="La Pirca" width="96" height="61" />
+      <p class="u-eyebrow">Nuestra carta</p>
+    </div>
+    <ul class="carta-nav__index" role="list">
+      {categories.map(({ id, name }) => <li><a href={`#carta-${id}`}>{name}</a></li>)}
+    </ul>
+    <a class="carta-nav__back" href="/">← Volver al inicio</a>
+    <form class="carta-nav__picker">
+      <label class="u-visually-hidden" for="carta-category-picker">Categoría de la carta</label>
+      <select id="carta-category-picker" required>
+        <option value="" disabled selected>Categorías</option>
+        {categories.map(({ id, name }) => <option value={`carta-${id}`}>{name}</option>)}
+      </select>
+      <button type="submit">Ir</button>
+    </form>
+  </nav>
+
+  <main class="carta" id="contenido">
+    <header class="carta__cover" style={{ "--carta-paper": categories[0]?.visual.background }}>
+      <p class="carta__signature">La Pirca</p>
+      <h1>Carta</h1>
+      <CartaOrnament />
+    </header>
+    {categories.map((category, index) => {
+      const upper = categories[index - 1]?.visual.background;
+      const lower = category.visual.background;
+      return (
+        <>
+          {upper && upper !== lower && <CartaDivider upper={upper} lower={lower} kind={category.visual.divider} />}
+          <CartaSection category={category} />
+        </>
+      );
+    })}
+    {categories.length > 0 && <CartaDivider upper={categories.at(-1)!.visual.background} lower="var(--carta-footer-paper)" />}
+    <CartaFooter />
+  </main>
+</div>
+
+<script>
+  const picker = document.querySelector<HTMLSelectElement>("#carta-category-picker");
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".carta-nav__index a"));
+  const targets = links.map((link) => document.getElementById(link.hash.slice(1)))
+    .filter((target): target is HTMLElement => target !== null);
+
+  picker?.form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const target = document.getElementById(picker.value);
+    if (!target) return;
+    if (location.hash === `#${target.id}`) target.scrollIntoView();
+    else location.hash = target.id;
+  });
+
+  if (targets.length && "IntersectionObserver" in window) {
+    let frame: number | undefined;
+    let current: HTMLElement | undefined;
+    const update = () => {
+      frame = undefined;
+      const offset = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)
+        + (parseFloat(getComputedStyle(targets[0]).scrollMarginTop) || 0);
+      const line = offset + Math.min(112, (window.innerHeight - offset) * .18);
+      const visible = targets.map((target) => ({ target, rect: target.getBoundingClientRect() }))
+        .filter(({ rect }) => rect.bottom > offset && rect.top < window.innerHeight);
+      const active = (visible.find(({ rect }) => rect.top <= line && rect.bottom > line)
+        ?? visible.find(({ rect }) => rect.top > line) ?? visible.at(-1))?.target;
+      if (active === current) return;
+      current = active;
+      for (const link of links) {
+        if (active && link.hash === `#${active.id}`) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    };
+    const schedule = () => { frame ??= requestAnimationFrame(update); };
+    const observer = new IntersectionObserver(schedule);
+    targets.forEach((target) => observer.observe(target));
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+  }
+</script>

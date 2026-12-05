@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  as?: "div" | "section" | "article" | "main" | "header" | "footer" | "nav" | "aside";
+  width?: "narrow" | "default" | "wide" | "full";
+  padded?: boolean;
+}
+
+const {
+  as: Tag = "div",
+  width = "default",
+  padded = true,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Tag
+  class:list={[
+    "container",
+    `container--${width}`,
+    { "container--padded": padded },
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  .container {
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .container--padded {
+    padding-inline: var(--gutter);
+  }
+
+  .container--narrow {
+    max-width: var(--container-narrow);
+  }
+
+  .container--default {
+    max-width: var(--container-default);
+  }
+
+  .container--wide {
+    max-width: var(--container-wide);
+  }
+
+  .container--full {
+    max-width: none;
+  }
+</style>

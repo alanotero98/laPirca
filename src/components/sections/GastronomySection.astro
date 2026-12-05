@@ -1,0 +1,138 @@
+---
+import { gastronomyPhoto } from "@/data/gastronomy";
+---
+
+<section class="gastronomy" aria-labelledby="gastronomy-title">
+  <div class="gastronomy__heading">
+    <p class="gastronomy__eyebrow u-eyebrow">02 / LA MESA ESTÁ SERVIDA</p>
+    <h2 class="gastronomy__title" id="gastronomy-title">
+      <em>SABORES</em> <span>QUE NOS REÚNEN.</span>
+    </h2>
+  </div>
+  <div class="gastronomy__copy">
+    <p class="gastronomy__description">Porque alrededor de una mesa también sucede la cultura.</p>
+    <a class="gastronomy__link" href="/carta">Explorá nuestra carta <span aria-hidden="true">↗</span></a>
+    <p class="gastronomy__closing u-eyebrow">COMIDA + CHARLAS + SOBREMESAS</p>
+  </div>
+  <div class="gastronomy__media" aria-hidden={gastronomyPhoto ? undefined : "true"}>
+    {gastronomyPhoto && (
+      <img class="gastronomy__photo" src={gastronomyPhoto} alt="Una mesa servida en La Pirca" loading="lazy" decoding="async" />
+    )}
+  </div>
+</section>
+
+<style>
+  .gastronomy {
+    --gastronomy-condensed: "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", var(--font-sans);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "copy" "media";
+    background: var(--color-gastronomy-bg);
+    color: var(--color-gastronomy-ink);
+  }
+
+  .gastronomy__heading,
+  .gastronomy__copy {
+    display: grid;
+    gap: var(--space-4);
+    padding-inline: var(--gutter);
+  }
+
+  .gastronomy__heading {
+    grid-area: heading;
+    padding-block: var(--space-7) var(--space-4);
+  }
+
+  .gastronomy__copy {
+    grid-area: copy;
+    justify-items: start;
+    padding-block-end: var(--space-7);
+  }
+
+  .gastronomy__eyebrow,
+  .gastronomy__closing { color: inherit; }
+
+  .gastronomy__title {
+    color: inherit;
+    font: var(--font-weight-black) clamp(var(--fs-xl), 5vw, var(--fs-3xl))/.95 var(--gastronomy-condensed);
+    overflow-wrap: anywhere;
+  }
+
+  .gastronomy__title em {
+    display: block;
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .gastronomy__title span { display: block; }
+
+  .gastronomy__description {
+    color: var(--color-gastronomy);
+    font: italic var(--font-weight-regular) var(--fs-lg)/var(--leading-snug) var(--font-serif);
+    max-inline-size: 32ch;
+  }
+
+  .gastronomy__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-block-size: calc(var(--space-6) + var(--space-3));
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-gastronomy);
+    color: var(--color-cream-100);
+    font: var(--font-weight-heavy) var(--fs-base)/var(--leading-snug) var(--gastronomy-condensed);
+    text-decoration: none;
+    --color-focus: var(--color-gastronomy-ink);
+  }
+
+  .gastronomy__link:hover {
+    color: var(--color-cream-100);
+    text-decoration: underline;
+  }
+
+  .gastronomy__media {
+    grid-area: media;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: color-mix(in srgb, var(--color-gastronomy-bg), var(--color-gastronomy-ink) 6%);
+  }
+
+  .gastronomy__photo {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    filter: saturate(.95);
+  }
+
+  @media (min-width: 48rem) {
+    .gastronomy {
+      grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+      grid-template-areas: "heading media" "copy media";
+      min-block-size: clamp(calc(4 * var(--space-10)), 34vw, calc(5 * var(--space-10)));
+    }
+
+    .gastronomy__heading { align-self: end; }
+    .gastronomy__copy { align-self: start; }
+    .gastronomy__media { aspect-ratio: auto; }
+  }
+
+  @media (min-width: 64rem) {
+    .gastronomy {
+      grid-template-columns: minmax(0, 30fr) minmax(0, 25fr) minmax(0, 45fr);
+      grid-template-areas: "heading copy media";
+    }
+
+    .gastronomy__heading,
+    .gastronomy__copy {
+      align-self: center;
+      padding-block: var(--space-7);
+    }
+
+    .gastronomy__heading { padding-inline-end: var(--space-4); }
+    .gastronomy__copy { padding-inline-start: var(--space-4); }
+    .gastronomy__title { font-size: clamp(var(--fs-2xl), 4.2vw, var(--fs-3xl)); }
+  }
+</style>

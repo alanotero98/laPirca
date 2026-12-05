@@ -1,0 +1,185 @@
+---
+import type { AgendaEvent } from "@/types";
+import { formatAgendaDate, formatReservationDate } from "@/utils/agendaDates";
+
+interface Props {
+  event: AgendaEvent;
+  imageSrc?: string;
+  dialogId: string;
+  featured?: boolean;
+}
+
+const { event, imageSrc, dialogId, featured = false } = Astro.props;
+const date = new Date(event.startsAt);
+const { weekday, number, time } = formatAgendaDate(date);
+const dateLabel = formatReservationDate(date);
+---
+
+<article class:list={["event-row", { "event-row--featured": featured }]}>
+  {!featured && <time class="event-row__date" datetime={event.startsAt}>
+    <span>{weekday}</span>
+    <strong class="event-row__number">{number}</strong>
+  </time>}
+  {imageSrc ? (
+    <div class="event-row__media">
+      <img src={imageSrc} alt={event.imageAlt} width="480" height="270" loading="lazy" decoding="async" />
+    </div>
+  ) : (
+    <div class="event-row__media event-row__media--placeholder" data-src={event.image} aria-hidden="true"></div>
+  )}
+  <div class="event-row__info">
+    {featured && <p class="event-row__badge u-eyebrow">Destacado</p>}
+    <h3 class="event-row__title">{event.title}</h3>
+    {featured && <time class="event-row__schedule" datetime={event.startsAt}>{dateLabel}</time>}
+    {event.description && <p>{event.description}</p>}
+    {!featured && <time class="event-row__schedule" datetime={event.startsAt}>{time} h</time>}
+    <button
+      class="event-row__reserve"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls={dialogId}
+      disabled={event.status === "cancelled"}
+      data-reservation-trigger
+      data-id={String(event.id)}
+      data-title={event.title}
+      data-description={event.description}
+      data-admission={event.admission}
+      data-starts-at={event.startsAt}
+      data-date-label={dateLabel}
+      data-image={imageSrc}
+      data-image-alt={event.imageAlt}
+    >
+      {featured ? "Reservar lugar" : "Reservar"} <span aria-hidden="true">↗</span>
+    </button>
+  </div>
+</article>
+
+<style>
+  .event-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas: "date media" "info info";
+    gap: var(--space-3);
+    align-items: start;
+    padding-block: var(--space-4);
+    overflow-wrap: anywhere;
+  }
+
+  .event-row:not(.event-row--featured) { border-block-start: 1px solid var(--agenda-rule); }
+
+  .event-row__date {
+    grid-area: date;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font: var(--font-weight-heavy) var(--fs-xs)/var(--leading-tight) var(--font-sans);
+    text-transform: uppercase;
+    color: var(--agenda-ochre);
+  }
+
+  .event-row__number {
+    font: var(--font-weight-black) var(--fs-2xl)/1 var(--agenda-font-condensed);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .event-row__media {
+    grid-area: media;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+
+  .event-row__media img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .event-row__media--placeholder {
+    display: grid;
+    place-items: center;
+    background: var(--agenda-cream);
+  }
+
+  .event-row__media--placeholder::before {
+    content: "";
+    inline-size: var(--space-6);
+    block-size: var(--space-4);
+    border: var(--border-thin);
+    border-color: var(--color-terracotta-600);
+  }
+
+  .event-row__info { grid-area: info; display: grid; gap: var(--space-1); }
+  .event-row__info p { font-size: var(--fs-sm); }
+  .event-row__title { color: var(--agenda-cream); font-size: var(--fs-lg); text-wrap: wrap; }
+  .event-row__schedule { color: var(--agenda-ochre); font-size: var(--fs-sm); }
+
+  .event-row__reserve {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--agenda-tap-size);
+    max-inline-size: 100%;
+    margin-block-start: var(--space-1);
+    padding-inline: var(--space-2);
+    border: var(--border-thin);
+    border-color: currentColor;
+    background: var(--agenda-cream);
+    color: var(--agenda-green);
+    font-size: var(--fs-sm);
+    font-weight: var(--font-weight-heavy);
+    text-align: start;
+  }
+
+  .event-row__reserve:focus-visible { --color-focus: var(--agenda-ochre); }
+
+  .event-row__reserve:disabled { cursor: default; }
+
+  .event-row--featured {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "media" "info";
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .event-row--featured .event-row__media {
+    aspect-ratio: 16 / 9;
+    clip-path: polygon(6% 6%, 100% 0, 94% 96%, 0 100%);
+  }
+
+  .event-row--featured .event-row__title { font-size: var(--fs-3xl); }
+  .event-row--featured .event-row__info { gap: var(--space-3); }
+
+  .event-row__info .event-row__badge {
+    justify-self: start;
+    padding: var(--space-1) var(--space-3);
+    background: var(--agenda-ochre);
+    color: var(--agenda-green);
+    font-size: var(--fs-xs);
+  }
+
+  @media (min-width: 25rem) {
+    .event-row:not(.event-row--featured) {
+      grid-template-columns: max-content minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-areas: "date media info";
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .event-row { align-items: center; }
+
+    .event-row:not(.event-row--featured) {
+      column-gap: var(--space-4);
+      padding-block: var(--space-5);
+    }
+
+    .event-row--featured {
+      grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+      grid-template-areas: "media info";
+      gap: clamp(var(--space-5), 4vw, var(--space-8));
+      padding-block: var(--space-6);
+    }
+
+    .event-row__number { font-size: var(--fs-3xl); }
+  }
+</style>

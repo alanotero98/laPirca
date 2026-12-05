@@ -1,0 +1,164 @@
+[
+  {
+    "id":"entradas","name":"Entradas","order":1,"visual":{"background":"#983F2C","foreground":"#E8D5BD"},"products":[
+      {"id":"empanada","name":"Empanada","description":"De carne cortada a cuchillo","price":4500,"order":1},
+      {"id":"bombas-gramajo","name":"Bombas Gramajo","description":"Rellenas de puré de arveja, panceta y queso, acompañadas con alioli de arveja y puerro","price":19000,"order":2},
+      {"id":"langostinos","name":"Langostinos a la marinera","description":"Langostinos en tempura con alioli de rúcula","price":27000,"order":3},
+      {"id":"provoleta","name":"Provoleta a la chapa","description":"Con pesto de tomate, rúcula y almendras","price":19000,"order":4},
+      {"id":"bastones","name":"Bastones de muzzarella","description":"Con salsa de cheddar, barbacoa o picante","price":18500,"order":5},
+      {"id":"pircas","name":"Pircas de garbanzo","description":"Pan de pita relleno con albóndigas de garbanzo fritas, hojas verdes, cebolla, rabanitos encurtidos y alioli","price":20500,"order":6,"tags":["Vegetariano"]},
+      {"id":"crujientes","name":"Crujientes de pollo","description":"Tiras apanadas en cereal con barbacoa o picante","price":20500,"order":7},
+      {"id":"pizza","name":"Pizza individual","description":"4 porciones","price":15500,"order":8,"variants":[{"name":"Jamón y morrón","price":16500}]},
+      {"id":"papas","name":"Papas fritas","price":13500,"order":9,"variants":[{"name":"Con cheddar","price":15500},{"name":"Con cheddar y panceta","price":18500},{"name":"Con cheddar y verdeo","price":16500},{"name":"Con cheddar, panceta y verdeo","price":19000}]},
+      {"id":"rabas","name":"Rabas","price":26500,"order":10}
+    ]
+  },
+  {
+    "id":"para-compartir","name":"Para compartir","subtitle":"COMEN 3, PICAN 4.","order":2,"visual":{"background":"#983F2C","foreground":"#E8D5BD"},"products":[
+      {"id":"tabla-mar","name":"Tabla de Mar","description":"Langostinos y mejillones apanados, rabas, merluza crocante, tentáculos a la mediterránea y papas fritas.","price":87000,"order":1,"needsReview":true},
+      {"id":"tabla-calentitos","name":"Tabla de calentitos","description":"Bastones de muzzarella, crujientes de pollo, pinchos de pollo, bombas de papa, brusquetas, milanesitas y papas fritas.","price":79500,"order":2}
+    ]
+  },
+  {
+    "id":"principales","name":"Principales","order":3,"visual":{"background":"#79312C","foreground":"#E8D5BD"},"products":[
+      {"id":"osobuco","name":"Osobuco Sanjuanino","description":"Braseado en vino tinto acompañado con puré duquesa","price":27500,"order":1},
+      {"id":"costillita","name":"Costillita de cerdo a la riojana","description":"Con morrón, arvejas, cebolla, huevo y papas españolas","price":27500,"order":2},
+      {"id":"milanesa-chorizo","name":"Milanesa de bife de chorizo","description":"Con fritas o puré de calabaza, zanahoria o papa","price":27000,"order":3,"variants":[{"name":"Napolitana","price":29500}]},
+      {"id":"milanesa-ternera","name":"Milanesa de ternera","description":"Con fritas o puré de calabaza, zanahoria o papa","price":23000,"order":4,"variants":[{"name":"Napolitana","price":25500}]},
+      {"id":"milanesa-berenjena","name":"Milanesa de berenjena","description":"Con ragú de hongos y puré de zanahorias","price":21000,"order":5,"tags":["Vegano"]},
+      {"id":"malfatti","name":"Malfatti de espinaca","description":"Con crema de coco, puerro y almendras","price":19500,"order":6,"tags":["Vegetariano"]},
+      {"id":"raviolones","name":"Raviolones Patagónicos","description":"De cordero con crema de jengibre, tomillo y limón","price":27500,"order":7},
+      {"id":"noquis","name":"Ñoquis","description":"Espinaca, papa o calabaza. Con ragú de ternera, bolognesa, filetto, blanca o mixta","price":19000,"order":8},
+      {"id":"sorrentinos","name":"Sorrentinos de salmón","description":"Con crema de langostinos","price":29500,"order":9}
+    ]
+  },
+  {
+    "id":"sandwiches","name":"Sándwiches y hamburguesas","subtitle":"INCLUYE PAPAS FRITAS.","order":4,"visual":{"background":"#D9C7BA","foreground":"#79312C","divider":"irregular"},"products":[
+      {"id":"bondiola","name":"Bondiola braseada con cerveza, barbacoa y cebolla caramelizada","description":"Con cheddar líquido en pan ciabatta","price":24500,"order":1},
+      {"id":"lomito","name":"Lomito","description":"Con provoleta, huevo, rúcula y mayonesa de ajo","price":24500,"order":2},
+      {"id":"la-huerta","name":"La huerta","description":"Vegetales asados: tomate, zucchini y berenjena, con lechuga y mayonesa de zanahoria en pan ciabatta","price":19000,"order":3,"tags":["Vegetariano"]},
+      {"id":"hamburguesa-completa","name":"Hamburguesa Completa","description":"Doble medallón de carne con lechuga, tomate, jamón, queso y huevo","price":18500,"order":4},
+      {"id":"hamburguesa-americana","name":"Hamburguesa Americana","description":"Doble medallón de carne con cheddar, panceta y cebolla caramelizada","price":19500,"order":5}
+    ]
+  },
+  {
+    "id":"postres","name":"Postres","order":5,"visual":{"background":"#804659","foreground":"#E8D5BD"},"products":[
+      {"id":"lanin","name":"Lanín de chocolate con crema","description":"Volcán de chocolate con helado de americana","price":10000,"order":1},
+      {"id":"tiramisu","name":"Tiramisú","price":10000,"order":2},
+      {"id":"panqueque","name":"Panqueque de dulce de leche","description":"Acompañado de helado de americana","price":9000,"order":3},
+      {"id":"flan","name":"Flan casero","price":8000,"order":4}
+    ],"groups":[{"id":"postres-mychu","name":"Postres de Mychu con amor de mamá.","order":1,"products":[
+      {"id":"arroz-con-leche","name":"Arroz con leche","price":7500,"order":1},
+      {"id":"mousse-limon","name":"Mousse de limón","price":8000,"order":2},
+      {"id":"peras-malbec","name":"Peras al Malbec con bocha de helado americana","price":8500,"order":3}
+    ]}]
+  },
+  {
+    "id":"cafeteria","name":"Cafetería, exprimidos y licuados","order":6,"visual":{"background":"#C994AE","foreground":"#54293A"},"products":[
+      {"id":"americano","name":"Americano","price":5000,"order":1},
+      {"id":"americano-cortado","name":"Americano cortado","price":5000,"order":2},
+      {"id":"americano-crema","name":"Americano con crema","price":5500,"order":3},
+      {"id":"lagrima","name":"Lágrima","price":5000,"order":4},
+      {"id":"lagrima-doble","name":"Lágrima doble","price":6000,"order":5},
+      {"id":"cafe-leche","name":"Café con leche","note":"Caliente y frío","price":6000,"order":6},
+      {"id":"cafe-doble","name":"Café doble","price":6000,"order":7},
+      {"id":"te-jarra","name":"Té en jarra","note":"Diferentes variedades a elección","price":4500,"order":8},
+      {"id":"te-leche","name":"Té con leche","price":5000,"order":9},
+      {"id":"exprimido","name":"Exprimido de naranja","price":6000,"order":10},
+      {"id":"limonada","name":"Limonada","note":"De vaso, menta y jengibre o arándanos","price":6000,"order":11,"variants":[{"name":"De litro","price":10000}]},
+      {"id":"licuado","name":"Licuado con agua","note":"Consultar fruta de estación","price":6500,"order":12,"variants":[{"name":"Con naranja o leche","price":7000}]},
+      {"id":"submarino","name":"Submarino","price":8000,"order":13}
+    ]
+  },
+  {
+    "id":"para-llevar","name":"Para llevar","order":7,"visual":{"background":"#C994AE","foreground":"#54293A"},"products":[
+      {"id":"cafe-chico","name":"Café chico","price":5000,"order":1},
+      {"id":"cafe-leche-llevar","name":"Café con leche","price":5500,"order":2},
+      {"id":"cafe-grande","name":"Café grande","price":6000,"order":3},
+      {"id":"cafe-grande-leche","name":"Café grande con leche","price":6500,"order":4}
+    ]
+  },
+  {
+    "id":"tentaciones","name":"Tentaciones de la casa","order":8,"visual":{"background":"#3B644D","foreground":"#E8D5BD"},"products":[
+      {"id":"medialunas","name":"Medialunas","price":1500,"order":1},
+      {"id":"medialunas-jyq","name":"Medialunas con jamón y queso","price":3500,"order":2},
+      {"id":"tostado-miga","name":"Tostado de miga con jamón y queso","price":8000,"order":3},
+      {"id":"tostado-arabe","name":"Tostado de pan árabe con jamón y queso","price":7500,"order":4},
+      {"id":"tostadas","name":"Tostadas","description":"De pan blanco o pan integral, con queso crema y mermelada casera del día","price":5500,"order":5},
+      {"id":"pastafrola","name":"Pastafrola","note":"Por unidad","price":4500,"order":6},
+      {"id":"budin","name":"Budín","note":"Por unidad","price":4500,"order":7}
+    ]
+  },
+  {
+    "id":"bebidas","name":"Bebidas","order":9,"visual":{"background":"#CF7938","foreground":"#471A17","divider":"irregular"},"products":[
+      {"id":"agua-eco","name":"Agua","note":"Eco de los Andes","price":4000,"order":1},
+      {"id":"agua-ivess","name":"Agua","note":"IVESS","price":4000,"order":2},
+      {"id":"sifon","name":"Sifón","note":"IVESS","price":4000,"order":3},
+      {"id":"agua-saborizada","name":"Agua saborizada","price":4500,"order":4},
+      {"id":"gaseosa","name":"Gaseosa","note":"Línea Pepsi","price":4500,"order":5},
+      {"id":"tonica","name":"Tónica","price":4500,"order":6},
+      {"id":"energizante","name":"Energizante","price":5000,"order":7}
+    ]
+  },
+  {
+    "id":"cervezas","name":"Cervezas","order":10,"visual":{"background":"#E6A066","foreground":"#682720"},"products":[
+      {"id":"session-ipa","name":"Session IPA","note":"Kraken","price":7500,"order":1},
+      {"id":"american-ipa","name":"American IPA","note":"Kraken","price":7500,"order":2},
+      {"id":"juici-ipa","name":"Juici IPA","note":"Coleman","price":7500,"order":3},
+      {"id":"golden","name":"Golden","note":"Kraken","price":6000,"order":4},
+      {"id":"honey","name":"Honey","note":"Kraken","price":6500,"order":5},
+      {"id":"irish-red","name":"Irish Red","note":"Kraken","price":6500,"order":6},
+      {"id":"amber-lager","name":"Amber Lager","note":"Coleman","price":6500,"order":7},
+      {"id":"stout","name":"Stout","note":"Kraken","price":7000,"order":8},
+      {"id":"porter","name":"Porter","note":"Kraken","price":7500,"order":9},
+      {"id":"andes","name":"Andes","note":"Lata","price":6500,"order":10},
+      {"id":"quilmes","name":"Quilmes 1890","note":"Lata","price":5500,"order":11},
+      {"id":"stella","name":"Stella Artois","note":"Lata sin alcohol","price":5000,"order":12}
+    ]
+  },
+  {
+    "id":"vinos","name":"Vinos","order":11,"visual":{"background":"#284F75","foreground":"#D9C7BA"},"products":[
+      {"id":"copa-vino","name":"Copa de vino","note":"Malbec","price":5000,"order":1},
+      {"id":"trumpeter","name":"Trumpeter","note":"Malbec","price":18500,"order":2},
+      {"id":"callejon-brujas","name":"Callejón de las Brujas","note":"Malbec","price":20000,"order":3},
+      {"id":"familia-gascon","name":"Familia Gascón","note":"Malbec","price":16000,"order":4},
+      {"id":"luigi-bosca","name":"Luigi Bosca","note":"Malbec","price":27500,"order":5},
+      {"id":"kilka","name":"Kilka","note":"Malbec","price":16500,"order":6},
+      {"id":"los-pasos-malbec","name":"Los Pasos","note":"Malbec","price":14500,"order":7},
+      {"id":"los-pasos-dulce","name":"Los Pasos","note":"Dulce","price":14500,"order":8},
+      {"id":"caminante-tinto","name":"Caminante de los mundos","note":"Blend Malbec, Cabernet Sauvignon y Cabernet Franc","price":22000,"order":9,"tags":["Orgánico"]},
+      {"id":"caminante-blanco","name":"Caminante de los mundos","note":"Blend Chardonnay y Pinot Grigio, vino blanco","price":22000,"order":10,"tags":["Orgánico"]}
+    ]
+  },
+  {
+    "id":"tragos","name":"Tragos","order":12,"visual":{"background":"#365672","foreground":"#D9C7BA","divider":"ornamental"},"products":[
+      {"id":"destornillador","name":"Destornillador","description":"Vodka y jugo de naranja","price":9000,"order":1},
+      {"id":"cynar","name":"Cynar Julep","description":"Cynar, lima, azúcar, menta y jugo de pomelo","price":9000,"order":2},
+      {"id":"caipirinha","name":"Caipirinha","description":"Cachaça, azúcar y lima","price":9000,"order":3},
+      {"id":"caipiroska","name":"Caipiroska","description":"Vodka, azúcar y lima","price":9000,"order":4},
+      {"id":"cosmopolitan","name":"Cosmopolitan","description":"Vodka, jugo de arándanos, limón, almíbar y triple sec","price":9000,"order":5},
+      {"id":"gin-tonic","name":"Gin Tonic Mayer tirado","description":"Preparación de la casa","price":9000,"order":6,"variants":[{"name":"Gin Tonic Bombay","price":10000},{"name":"Gin Tonic Beefeater","price":10000}]},
+      {"id":"martini","name":"Martini Dry","description":"Martini, Martini Dry y gin","price":10000,"order":7},
+      {"id":"daikiri","name":"Daikiri","description":"Ron, azúcar, limón y frutas de estación","price":10000,"order":8},
+      {"id":"cuba-libre","name":"Cuba Libre","description":"Ron, cola, almíbar y lima","price":10000,"order":9},
+      {"id":"jaggerinha","name":"Jaggerinha","description":"Jägermeister, lima y azúcar","price":12000,"order":10},
+      {"id":"penicilina","name":"Penicilina","description":"Whisky, miel, limón y jengibre","price":12000,"order":11},
+      {"id":"mojito","name":"Mojito","description":"Ron, almíbar, lima, menta y tónica","price":10000,"order":12},
+      {"id":"campari","name":"Campari","price":10000,"order":13},
+      {"id":"fernet","name":"Fernet","price":10000,"order":14},
+      {"id":"aperol","name":"Aperol","price":10000,"order":15,"variants":[{"name":"Aperol Spritz","price":11500}]}
+    ]
+  },
+  {
+    "id":"licores","name":"Tequila, whiskyes y licores","order":13,"visual":{"background":"#4C4843","foreground":"#E8D5BD","divider":"irregular"},"products":[
+      {"id":"fireball","name":"Fireball","description":"Licor de whisky y canela","price":10000,"order":1},
+      {"id":"jack-honey","name":"Jack Daniel's - Honey","price":17000,"order":2},
+      {"id":"jack-tennessee","name":"Jack Daniel's - Tennessee","price":17000,"order":3},
+      {"id":"jack-fire","name":"Jack Daniel's - Fire","price":17000,"order":4},
+      {"id":"walker-black","name":"Johnnie Walker - Black Label","price":13500,"order":5},
+      {"id":"walker-red","name":"Johnnie Walker - Red Label","price":13500,"order":6},
+      {"id":"jim-beam","name":"Jim Beam - Bourbon White","price":13500,"order":7},
+      {"id":"jose-cuervo","name":"Jose Cuervo Silver","price":10000,"order":8}
+    ]
+  }
+]

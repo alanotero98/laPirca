@@ -1,0 +1,129 @@
+---
+import Container from "@/components/Container.astro";
+import LocationMap from "@/components/LocationMap.astro";
+import { venue } from "@/data/venue";
+
+const whatsappUrl = venue.whatsappNumber ? `https://wa.me/${venue.whatsappNumber}` : undefined;
+---
+
+<section class="location" aria-labelledby="location-title">
+  <Container width="default">
+    <p class="location__eyebrow u-eyebrow">04 / VENÍ A ENCONTRARNOS</p>
+    <div class="location__layout">
+      <div class="location__info">
+        <h2 class="location__title" id="location-title"><em>NOS VEMOS</em> <span>EN LA PIRCA.</span></h2>
+        <address class="location__address">{venue.street}.<br />{venue.region}.</address>
+        <div>
+          <h3 class="location__label u-eyebrow">Horarios de atención</h3>
+          <p>{venue.hours}</p>
+        </div>
+        <a class="location__directions" href={venue.directionsUrl}>Cómo llegar <span aria-hidden="true">↗</span></a>
+        <ul class="location__contacts" role="list">
+          <li>
+            {whatsappUrl ? (
+              <a href={whatsappUrl}>Contacto por WhatsApp <span aria-hidden="true">↗</span></a>
+            ) : (
+              <p>Contacto por WhatsApp <small>Próximamente</small></p>
+            )}
+          </li>
+          <li><a href={`https://www.instagram.com/${venue.instagram}/`}>Instagram: @{venue.instagram} <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="location__map">
+        <LocationMap name={venue.name} address={venue.street} imageSrc="/images/lapricamaps.png" />
+        <p class="location__closing">Un lugar en Berazategui.<br />Un punto de encuentro en el conurbano.</p>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .location {
+    --location-condensed: "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", var(--font-sans);
+    --location-tap-size: calc(var(--space-6) + var(--space-3));
+    --color-focus: var(--color-agenda-ochre);
+    padding-block: clamp(var(--space-5), 5vw, var(--space-8));
+    background: var(--color-agenda-green);
+    color: var(--color-agenda-cream);
+  }
+
+  .location__eyebrow,
+  .location__label { color: var(--color-agenda-ochre); }
+
+  .location__eyebrow {
+    max-inline-size: none;
+    border-block-start: var(--border-thin);
+    border-block-start-color: var(--color-agenda-rule);
+    padding-block-start: var(--space-3);
+    margin-block-end: clamp(var(--space-4), 3vw, var(--space-6));
+  }
+
+  .location__layout,
+  .location__info,
+  .location__map { display: grid; gap: var(--space-4); }
+
+  .location__layout { gap: var(--space-5); }
+
+  .location__title {
+    color: inherit;
+    font: var(--font-weight-black) clamp(var(--fs-2xl), 9vw, var(--fs-display))/.95 var(--location-condensed);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .location__title em {
+    display: block;
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .location__title span { display: block; }
+  .location__address { font-style: normal; }
+
+  .location__directions,
+  .location__contacts a,
+  .location__contacts p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    min-block-size: var(--location-tap-size);
+    padding-block: var(--space-2);
+  }
+
+  .location__directions {
+    background: var(--color-agenda-cream);
+    color: var(--color-agenda-green);
+    padding-inline: var(--space-4);
+    font: var(--font-weight-heavy) var(--fs-base)/var(--leading-snug) var(--location-condensed);
+    text-decoration: none;
+  }
+
+  .location__directions:hover { color: var(--color-agenda-green); text-decoration: underline; }
+
+  .location__contacts li {
+    max-inline-size: none;
+    border-block-start: var(--border-thin);
+    border-block-start-color: var(--color-agenda-rule);
+  }
+
+  .location__contacts a:hover,
+  .location__contacts small,
+  .location__contacts a span { color: var(--color-agenda-ochre); }
+
+  .location__closing {
+    font: italic var(--fs-lg)/var(--leading-snug) var(--font-serif);
+  }
+
+  @media (min-width: 48rem) {
+    .location__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+      align-items: start;
+      gap: clamp(var(--space-5), 4vw, var(--space-8));
+    }
+
+    .location__title { font-size: clamp(var(--fs-2xl), 5.5vw, var(--fs-3xl)); }
+    .location__directions { justify-self: start; }
+  }
+</style>

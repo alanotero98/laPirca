@@ -1,0 +1,43 @@
+---
+interface Props {
+  name: string;
+  address: string;
+  imageSrc: string;
+}
+
+const { name, address, imageSrc } = Astro.props;
+---
+
+<figure class="location-map">
+  <img class="location-map__image" src={imageSrc} alt={`Mapa de Berazategui con la ubicación de ${name} señalada`} loading="lazy" decoding="async" />
+  <figcaption class="location-map__caption">
+    <span class="u-eyebrow">Mapa esquemático</span>
+    <span>{address}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .location-map {
+    margin: 0;
+    padding: var(--space-3);
+    background: var(--color-agenda-cream);
+    color: var(--color-agenda-green);
+  }
+
+  .location-map__image {
+    inline-size: 100%;
+    block-size: auto;
+    border: var(--border-thin);
+  }
+
+  .location-map__caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    max-inline-size: none;
+    margin-block-start: var(--space-2);
+    font-size: var(--fs-sm);
+  }
+</style>

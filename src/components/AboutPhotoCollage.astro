@@ -1,0 +1,75 @@
+---
+interface Props {
+  main?: string;
+  secondary?: string;
+  stamp?: string;
+}
+
+const { main, secondary, stamp } = Astro.props;
+---
+
+<div class="collage">
+  <div class="collage__print collage__print--main" aria-hidden={main ? undefined : "true"}>
+    {main && <img src={main} alt="Fotografía de La Pirca" loading="lazy" decoding="async" />}
+  </div>
+  <div class="collage__print collage__print--secondary" aria-hidden={secondary ? undefined : "true"}>
+    {secondary && <img src={secondary} alt="Otra mirada al espacio cultural La Pirca" loading="lazy" decoding="async" />}
+  </div>
+  {stamp && <img class="collage__stamp" src={stamp} alt="" loading="lazy" decoding="async" />}
+</div>
+
+<style>
+  .collage {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1.16;
+    min-inline-size: 0;
+  }
+
+  .collage__print {
+    position: absolute;
+    overflow: hidden;
+    border: var(--border-thin);
+    border-color: var(--color-cream-300);
+    background: var(--color-cream-50);
+    padding: clamp(var(--space-2), 1.2vw, var(--space-4));
+    padding-block-end: clamp(var(--space-3), 2vw, var(--space-5));
+  }
+
+  .collage__print--main {
+    inset: 5% 21% 16% 5%;
+    rotate: -5deg;
+    --collage-photo-tone: var(--color-cream-300);
+  }
+
+  .collage__print--secondary {
+    inset: 50% 5% 5% 49%;
+    rotate: 7deg;
+    --collage-photo-tone: var(--color-cream-200);
+  }
+
+  .collage__print img,
+  .collage__print:empty::before {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background: var(--collage-photo-tone);
+  }
+
+  .collage__print:empty::before { content: ""; }
+
+  .collage__print img {
+    object-fit: cover;
+    filter: sepia(.16) saturate(.83);
+  }
+
+  .collage__stamp {
+    position: absolute;
+    inset-block-start: 9%;
+    inset-inline-end: 5%;
+    inline-size: clamp(var(--space-8), 23%, var(--space-10));
+    rotate: 9deg;
+    filter: var(--filter-gastronomy-terracotta);
+    pointer-events: none;
+  }
+</style>

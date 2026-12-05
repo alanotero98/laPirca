@@ -1,0 +1,18 @@
+---
+import CartaOrnament from "@/components/carta/CartaOrnament.astro";
+import { venue } from "@/data/venue";
+---
+
+<footer class="carta__footer">
+  <CartaOrnament />
+  <img src="/images/la-pirca-logo.svg" alt="" width="64" height="41" />
+  <p class="carta__signature">{venue.name}</p>
+  <p class="carta__manifesto">Somos un lugar de encuentro en el camino de la vida para <em>compartir entre gente querida.</em></p>
+  <p class="carta__manifesto">Habitando el presente, con memoria en el pasado, para crear futuro.</p>
+  <address>
+    <a href={venue.directionsUrl}>{venue.street}</a><br />
+    {venue.region}<br />
+    <a href={`https://www.instagram.com/${venue.instagram}/`}>@{venue.instagram}</a>
+  </address>
+  <CartaOrnament />
+</footer>

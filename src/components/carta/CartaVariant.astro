@@ -1,0 +1,15 @@
+---
+import type { CartaVariant } from "@/types/carta";
+import { formatCartaPrice } from "@/utils/carta";
+
+interface Props {
+  variant: CartaVariant;
+}
+
+const { variant } = Astro.props;
+---
+
+<li class="carta__line carta__variant">
+  <span>{variant.name}</span>
+  <span class="carta__price">{formatCartaPrice(variant.price)}</span>
+</li>

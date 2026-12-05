@@ -1,0 +1,148 @@
+/* ==========================================================================
+   La Pirca — Design Tokens
+   Identidad editorial, cultural y artesanal.
+   Fuente única de verdad para color, tipografía, espaciado y layout.
+   Las variables se consumen desde global.css y los componentes.
+   ========================================================================== */
+
+:root {
+  /* ----------------------------------------------------------------------
+     Color — paleta base
+     Crema (fondo), verde oscuro (tinta/estructura) y terracota (acento).
+     ---------------------------------------------------------------------- */
+  --color-cream-50: #faf6ee;
+  --color-cream-100: #f3ecdd;
+  --color-cream-200: #e9dfca;
+  --color-cream-300: #d9cdb6;
+
+  --color-green-700: #2e5340;
+  --color-green-800: #1e3a2b;
+  --color-green-900: #162a1f;
+
+  --color-terracotta-400: #d98e68;
+  --color-terracotta-500: #c0603a;
+  --color-terracotta-600: #a94f2e;
+
+  --color-ink-900: #1c2420;
+  --color-ink-600: #4a554d;
+  --color-ink-400: #7c857d;
+
+  /* Color — roles semánticos */
+  --color-bg: var(--color-cream-100);
+  --color-bg-alt: var(--color-cream-50);
+  --color-surface: var(--color-cream-50);
+  --color-text: var(--color-green-900);
+  --color-text-muted: var(--color-ink-600);
+  --color-heading: var(--color-green-900);
+  --color-primary: var(--color-green-800);
+  --color-primary-contrast: var(--color-cream-50);
+  --color-accent: var(--color-terracotta-500);
+  --color-accent-hover: var(--color-terracotta-600);
+  --color-border: var(--color-cream-300);
+  --color-focus: var(--color-terracotta-500);
+  --color-selection-bg: var(--color-terracotta-500);
+  --color-selection-text: var(--color-cream-50);
+
+  --color-agenda-green: #293D30;
+  --color-agenda-cream: #F2E8D5;
+  --color-agenda-ochre: #D5AD65;
+  --color-agenda-rule: color-mix(in srgb, var(--color-agenda-ochre) 65%, var(--color-agenda-green));
+  --color-gastronomy: #A83E2D;
+  --color-gastronomy-bg: #E8DDC7;
+  --color-gastronomy-ink: #26392D;
+  --filter-gastronomy-terracotta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='tint'%3E%3CfeFlood flood-color='%23A83E2D'/%3E%3CfeComposite in2='SourceAlpha' operator='in'/%3E%3C/filter%3E%3C/svg%3E#tint");
+
+  /* ----------------------------------------------------------------------
+     Tipografía
+     Contraste editorial: serif con carácter + sans serif pesada.
+     Stacks de sistema, autónomos. Preparados para self-hosting futuro.
+     ---------------------------------------------------------------------- */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua",
+    Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+  --font-weight-black: 900;
+
+  /* Escala tipográfica fluida (clamp = responsive sin media queries) */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  --fs-lg: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  --fs-xl: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+  --fs-2xl: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  --fs-3xl: clamp(2.75rem, 1.8rem + 3.6vw, 5rem);
+  --fs-display: clamp(3.5rem, 2rem + 6vw, 7rem);
+
+  /* Ritmo vertical */
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Tracking */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.12em;
+
+  /* ----------------------------------------------------------------------
+     Espaciado — escala de 4px
+     ---------------------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* ----------------------------------------------------------------------
+     Layout y contenedores
+     ---------------------------------------------------------------------- */
+  --container-narrow: 42rem;
+  --container-default: 72rem;
+  --container-wide: 90rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* ----------------------------------------------------------------------
+     Bordes, radios y sombras
+     ---------------------------------------------------------------------- */
+  --border-thin: 1px solid var(--color-border);
+  --border-thick: 2px solid var(--color-text);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(22, 42, 31, 0.08);
+  --shadow-md: 0 8px 24px rgba(22, 42, 31, 0.12);
+
+  /* ----------------------------------------------------------------------
+     Movimiento
+     ---------------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+
+  /* ----------------------------------------------------------------------
+     Capas (z-index)
+     ---------------------------------------------------------------------- */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}

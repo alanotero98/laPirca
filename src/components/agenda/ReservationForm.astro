@@ -1,0 +1,34 @@
+<form class="reservation-form" data-reservation-form novalidate>
+  <div class="reservation-form__names">
+    <label>Nombre <input name="firstName" autocomplete="given-name" required /></label>
+    <label>Apellido <input name="lastName" autocomplete="family-name" required /></label>
+  </div>
+  <label>Correo electrónico <input name="email" type="email" autocomplete="email" required /></label>
+  <label>
+    Número de celular
+    <span class="reservation-form__phone">
+      <span aria-hidden="true">+54 9</span>
+      <input name="phone" type="tel" autocomplete="tel-national" aria-describedby="reservation-phone-hint" required />
+    </span>
+    <small id="reservation-phone-hint">Prefijo fijo +54 9. Ingresá 10 dígitos con código de área, sin el 0 ni el 15.</small>
+  </label>
+  <button type="submit">Confirmar reserva</button>
+</form>
+
+<style>
+  .reservation-form, .reservation-form__names { display: grid; gap: var(--space-3); }
+  .reservation-form label { display: grid; gap: var(--space-1); min-inline-size: 0; font-weight: var(--font-weight-semibold); }
+  .reservation-form small { color: var(--color-text-muted); font-weight: var(--font-weight-regular); }
+  .reservation-form input, .reservation-form button {
+    min-block-size: var(--agenda-tap-size);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--fs-base);
+  }
+  .reservation-form input { inline-size: 100%; min-inline-size: 0; background: var(--color-surface); border: var(--border-thin); border-color: var(--color-text-muted); border-radius: 0; }
+  .reservation-form__phone { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .reservation-form__phone > span { display: grid; place-items: center; padding-inline: var(--space-3); background: var(--color-cream-200); }
+  .reservation-form button { background: var(--color-primary); color: var(--color-primary-contrast); font-weight: var(--font-weight-heavy); }
+  @media (min-width: 48rem) {
+    .reservation-form__names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

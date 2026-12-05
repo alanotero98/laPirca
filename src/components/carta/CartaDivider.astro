@@ -1,0 +1,26 @@
+---
+import CartaOrnament from "@/components/carta/CartaOrnament.astro";
+import type { CartaDividerKind } from "@/types/carta";
+
+interface Props {
+  upper: string;
+  lower: string;
+  kind?: CartaDividerKind;
+}
+
+const { upper, lower, kind = "stepped" } = Astro.props;
+---
+
+<div class="carta__divider" style={{ "--carta-upper": upper, "--carta-lower": lower }} aria-hidden="true">
+  {kind === "ornamental" ? (
+    <div class="carta__divider-band"><CartaOrnament /></div>
+  ) : (
+    <svg viewBox="0 0 720 28" preserveAspectRatio="none" focusable="false">
+      {kind === "irregular" ? (
+        <path d="M0 0H720V20H668v-8h-46v12h-70V9h-68v9h-64V7h-64v16h-65V12h-52v7h-58V8h-49v16H66V12H0Z" />
+      ) : Array.from({ length: 12 }, (_, index) => (
+        <path transform={`translate(${index * 60} 0)`} d="M0 0h60v7H50v6H40v7H30v7H20v-7H10v-7H0Z" />
+      ))}
+    </svg>
+  )}
+</div>

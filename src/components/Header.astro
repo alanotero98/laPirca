@@ -1,0 +1,165 @@
+---
+import Container from "@/components/Container.astro";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { href: "/", label: "Inicio" },
+  { href: "/#agenda", label: "Agenda" },
+  { href: "/carta", label: "Menú" },
+];
+---
+
+<header class="site-header" data-site-header>
+  <Container width="wide" class="site-header__inner">
+    <a class="site-header__brand" href="/">
+      <img src="/images/la-pirca-logo.svg" alt="" width="96" height="61" />
+      <span>La Pirca</span>
+    </a>
+    <button class="site-header__toggle" type="button" aria-label="Abrir navegación" aria-controls="site-navigation" aria-expanded="false" hidden>
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <nav class="site-header__nav" id="site-navigation" aria-label="Navegación principal">
+      {links.map(({ href, label }) => (
+        <a href={href} aria-current={pathname === href ? "page" : undefined}>{label}</a>
+      ))}
+    </nav>
+  </Container>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const button = header?.querySelector<HTMLButtonElement>("button");
+  const nav = header?.querySelector<HTMLElement>("nav");
+
+  if (header && button && nav) {
+    const mobile = matchMedia("(width < 768px)");
+    const setOpen = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Cerrar navegación" : "Abrir navegación");
+      nav.hidden = mobile.matches && !open;
+    };
+    const syncLayout = () => {
+      const focused = document.activeElement;
+      button.hidden = !mobile.matches;
+      setOpen(false);
+      if (mobile.matches && nav.contains(focused)) button.focus();
+      if (!mobile.matches && focused === button) nav.querySelector("a")?.focus();
+    };
+
+    button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+    header.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || button.getAttribute("aria-expanded") !== "true") return;
+      event.preventDefault();
+      setOpen(false);
+      button.focus();
+    });
+    nav.addEventListener("click", (event) => {
+      if (!mobile.matches || !(event.target instanceof Element) || !event.target.closest("a")) return;
+      setOpen(false);
+      button.focus({ preventScroll: true });
+    });
+    mobile.addEventListener("change", syncLayout);
+    syncLayout();
+
+    if (location.pathname === "/") {
+      const home = nav.querySelector('a[href="/"]');
+      const agenda = nav.querySelector('a[href="/#agenda"]');
+      const syncCurrent = () => {
+        if (location.hash === "#agenda") {
+          home?.removeAttribute("aria-current");
+          agenda?.setAttribute("aria-current", "location");
+        } else {
+          agenda?.removeAttribute("aria-current");
+          home?.setAttribute("aria-current", "page");
+        }
+      };
+      syncCurrent();
+      window.addEventListener("hashchange", syncCurrent);
+    }
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-sticky);
+    background: var(--color-bg);
+    color: var(--color-text);
+    border-block-end: var(--border-thin);
+    border-block-end-color: color-mix(in srgb, var(--color-text) 18%, transparent);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: calc(var(--site-header-height) - 1px);
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font: italic var(--fs-xl)/var(--leading-tight) var(--font-serif);
+    white-space: nowrap;
+  }
+
+  .site-header__brand img { inline-size: calc(var(--space-6) + 1.5 * var(--space-1)); }
+  .site-header a { text-decoration: none; }
+  .site-header a:hover { color: var(--color-terracotta-600); }
+
+  .site-header__toggle {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--space-1);
+    inline-size: calc(var(--space-6) + var(--space-3));
+    block-size: calc(var(--space-6) + var(--space-3));
+  }
+
+  .site-header__toggle span {
+    inline-size: var(--space-5);
+    border-block-start: var(--border-thin);
+    border-color: currentColor;
+  }
+
+  .site-header__nav {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 100%;
+    align-items: start;
+    padding-block-end: var(--space-3);
+    font: var(--fs-sm)/var(--leading-normal) var(--font-sans);
+  }
+
+  .site-header__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: calc(var(--space-6) + var(--space-3));
+  }
+
+  .site-header__nav [aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .35em;
+  }
+
+  .site-header [hidden] { display: none; }
+
+  @media (width < 768px) {
+    .site-header :global(.container) { padding-inline: clamp(var(--space-4), 4.5vw, calc(var(--space-4) + var(--space-1))); }
+    .site-header__brand { min-block-size: calc(var(--site-header-height) - 1px); }
+  }
+
+  @media (min-width: 768px) {
+    .site-header__nav {
+      flex-basis: auto;
+      flex-direction: row;
+      gap: var(--space-6);
+      padding-block-end: 0;
+      font-size: var(--fs-base);
+    }
+  }
+</style>

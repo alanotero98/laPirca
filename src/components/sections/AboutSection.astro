@@ -1,0 +1,128 @@
+<section class="about" aria-labelledby="about-title">
+  <div class="about__story">
+    <p class="about__eyebrow u-eyebrow">03 / NUESTRA HISTORIA</p>
+    <h2 class="about__title" id="about-title"><em>MUCHO MÁS</em> <span>QUE UNA MESA.</span></h2>
+    <div class="about__copy">
+      <p>La Pirca es un espacio cultural en Berazategui donde la gastronomía, la música y el encuentro se mezclan para darle vida a la cultura independiente.</p>
+      <p>Un lugar para compartir la mesa, descubrir artistas y encontrarnos con la comunidad.</p>
+    </div>
+    <p class="about__closing u-eyebrow">CULTURA INDEPENDIENTE / BERAZATEGUI</p>
+  </div>
+  <div class="about__media">
+    <img class="about__photo" src="/images/nosotros.png" alt="Fachada de piedra de La Pirca con el letrero iluminado de noche" loading="lazy" decoding="async" />
+  </div>
+  <div class="about__aside">
+    <blockquote class="about__quote"><p>«La cultura también se comparte a la mesa.»</p></blockquote>
+  </div>
+</section>
+
+<style>
+  .about {
+    --about-condensed: "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", var(--font-sans);
+    --about-rule: color-mix(in srgb, var(--color-gastronomy-ink) 35%, transparent);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "story" "media" "quote";
+    background: var(--color-gastronomy-bg);
+    color: var(--color-gastronomy-ink);
+  }
+
+  .about__story {
+    grid-area: story;
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-7) var(--gutter);
+  }
+
+  .about__eyebrow,
+  .about__closing { color: inherit; }
+
+  .about__title {
+    color: inherit;
+    font: var(--font-weight-black) clamp(var(--fs-xl), 5vw, var(--fs-3xl))/.95 var(--about-condensed);
+    overflow-wrap: anywhere;
+  }
+
+  .about__title em {
+    display: block;
+    font-family: var(--font-serif);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .about__title span { display: block; }
+
+  .about__copy {
+    display: grid;
+    gap: var(--space-3);
+    max-inline-size: 45ch;
+  }
+
+  .about__media {
+    grid-area: media;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: color-mix(in srgb, var(--color-gastronomy-bg), var(--color-gastronomy-ink) 6%);
+  }
+
+  .about__photo {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    filter: saturate(.95);
+  }
+
+  .about__aside {
+    grid-area: quote;
+    padding: var(--space-6) var(--gutter) var(--space-7);
+  }
+
+  .about__quote {
+    border-inline-start: var(--border-thin);
+    border-inline-start-color: var(--about-rule);
+    padding-inline-start: var(--space-4);
+    color: var(--color-gastronomy);
+    font: italic var(--font-weight-regular) var(--fs-xl)/var(--leading-snug) var(--font-serif);
+  }
+
+  @media (min-width: 48rem) {
+    .about {
+      grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+      grid-template-areas: "media story" "media quote";
+      min-block-size: clamp(calc(4 * var(--space-10)), 34vw, calc(5 * var(--space-10)));
+    }
+
+    .about__media {
+      aspect-ratio: auto;
+      clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+    }
+
+    .about__story {
+      align-self: end;
+      padding-block-end: var(--space-5);
+    }
+
+    .about__aside {
+      align-self: start;
+      padding-block-start: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about {
+      grid-template-columns: minmax(0, 40fr) minmax(0, 35fr) minmax(0, 25fr);
+      grid-template-areas: "media story quote";
+    }
+
+    .about__story,
+    .about__aside {
+      align-self: center;
+      padding-block: var(--space-7);
+    }
+
+    .about__story { padding-inline-start: var(--space-4); }
+    .about__aside { padding-inline-start: 0; }
+    .about__title { font-size: clamp(var(--fs-2xl), 4.2vw, var(--fs-3xl)); }
+  }
+</style>

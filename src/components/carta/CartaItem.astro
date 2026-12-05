@@ -1,0 +1,27 @@
+---
+import CartaVariant from "@/components/carta/CartaVariant.astro";
+import type { CartaProduct } from "@/types/carta";
+import { cartaAvailable, formatCartaPrice } from "@/utils/carta";
+
+interface Props {
+  product: CartaProduct;
+}
+
+const { product } = Astro.props;
+const variants = cartaAvailable(product.variants ?? []);
+---
+
+<li class="carta__item" data-product={product.id}>
+  <div class="carta__line">
+    <span>{product.name}</span>
+    <span class="carta__price">{formatCartaPrice(product.price)}</span>
+  </div>
+  {product.description && <p class="carta__description">{product.description}</p>}
+  {product.note && <p class="carta__note">{product.note}</p>}
+  {!!product.tags?.length && <p class="carta__note">{product.tags.join(" · ")}</p>}
+  {variants.length > 0 && (
+    <ul class="carta__variants" role="list" aria-label={`Variantes de ${product.name}`}>
+      {variants.map((variant) => <CartaVariant variant={variant} />)}
+    </ul>
+  )}
+</li>

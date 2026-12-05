@@ -1,0 +1,72 @@
+---
+interface Props {
+  headingId: string;
+  dateRange: string;
+  demo: boolean;
+}
+
+const { headingId, dateRange, demo } = Astro.props;
+---
+
+<header class="agenda-header">
+  <p class="u-eyebrow agenda-header__eyebrow">01 / LA CULTURA SE ENCUENTRA</p>
+  <h2 class="agenda-header__title" id={headingId}>AGENDA <br />SEMANAL.</h2>
+  <p class="agenda-header__subtitle">Noches para compartir, artistas por descubrir</p>
+  <div class="agenda-header__edition">
+    {dateRange && <p class="agenda-header__range">{dateRange}</p>}
+    {demo && <small>Programación de demostración</small>}
+  </div>
+</header>
+
+<style>
+  .agenda-header {
+    display: grid;
+    grid-template-areas: "eyebrow" "title" "subtitle" "edition";
+    row-gap: var(--space-3);
+    padding-block-end: var(--space-5);
+    border-block-end: 1px solid var(--agenda-rule);
+  }
+  .agenda-header__eyebrow { grid-area: eyebrow; color: var(--agenda-ochre); }
+
+  .agenda-header__title {
+    color: var(--agenda-cream);
+    grid-area: title;
+    font: var(--font-weight-black) var(--fs-3xl)/.9 var(--agenda-font-condensed);
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .agenda-header__subtitle {
+    grid-area: subtitle;
+    align-self: center;
+    max-inline-size: 24ch;
+    font: italic var(--fs-xl)/var(--leading-snug) var(--font-serif);
+  }
+
+  .agenda-header__edition {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    grid-area: edition;
+    color: var(--agenda-ochre);
+  }
+
+  @media (min-width: 48rem) {
+    .agenda-header {
+      grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+      grid-template-areas: "eyebrow ." "title subtitle" "edition .";
+      column-gap: var(--space-6);
+    }
+  }
+
+  .agenda-header__range {
+    padding: var(--space-1) var(--space-3);
+    background: var(--agenda-ochre);
+    color: var(--agenda-green);
+    font-size: var(--fs-xs);
+    font-weight: var(--font-weight-heavy);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+</style>

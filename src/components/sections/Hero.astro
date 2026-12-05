@@ -1,0 +1,273 @@
+---
+import Container from "@/components/Container.astro";
+import SpaceCard from "@/components/ui/SpaceCard.astro";
+import { spaces } from "@/data/spaces";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <Container width="wide">
+    <header class="hero__masthead">
+      <p class="hero__eyebrow">BERAZATEGUI, BUENOS AIRES / GASTRONOMÍA + CULTURA</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__name">LA PIRCA</span>
+        <span class="hero__tagline">EN EL CAMINO.</span>
+      </h1>
+      <div class="hero__intro">
+        <div class="hero__illustration" data-src="/images/brand/illustration.svg" aria-hidden="true"></div>
+        <p class="hero__intro-title">Restobar Cultural Argentino.</p>
+        <p>Un lugar para encontrarnos. Una mesa, una canción, una noche que se queda con vos.</p>
+      </div>
+    </header>
+
+    <div class="hero__spaces">
+      {spaces.map((space) => (
+        <SpaceCard space={space} class={`hero__space-${space.number}`} />
+      ))}
+    </div>
+
+    <footer class="hero__footer">
+      <p>BUENA COMIDA. MÚSICA EN VIVO. ENCUENTROS.</p>
+      <p class="hero__prompt">SEGUÍ EL RECORRIDO <span aria-hidden="true">↓</span></p>
+    </footer>
+  </Container>
+</section>
+
+<style>
+  .hero {
+    --hero-font-condensed: "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", var(--font-sans);
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    padding-block: var(--space-5);
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    opacity: 0.30;
+    mix-blend-mode: multiply;
+    background-image: url("/images/hero/paper.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+
+  .hero__masthead, .hero__footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .hero__masthead > *, .hero__footer > * { min-width: 0; }
+  .hero__masthead { row-gap: var(--space-3); }
+
+  .hero__eyebrow, .hero__footer {
+    font: var(--font-weight-heavy) var(--fs-xs)/var(--leading-normal) var(--font-sans);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+  }
+
+  .hero__eyebrow, .hero__prompt { color: var(--color-terracotta-600); }
+  .hero__eyebrow, .hero__title, .hero__intro p, .hero__footer p { margin: 0; }
+
+  .hero__name, .hero__tagline { display: block; }
+
+  .hero__name {
+    font: italic var(--font-weight-regular) clamp(var(--fs-2xl), 10vw, var(--fs-display))/0.95 var(--font-serif);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .hero__tagline {
+    font: var(--font-weight-black) clamp(var(--fs-md), 9vw, var(--fs-3xl))/0.95 var(--hero-font-condensed);
+    letter-spacing: var(--tracking-tight);
+    inline-size: max-content;
+    transform: scaleX(0.72);
+    transform-origin: left center;
+  }
+
+  .hero__intro { max-width: 32ch; }
+  .hero__intro-title {
+    color: var(--color-terracotta-600);
+    font: italic var(--font-weight-regular) var(--fs-lg)/var(--leading-tight) var(--font-serif);
+  }
+  .hero__intro p + p {
+    margin-block-start: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .hero__illustration { display: none; pointer-events: none; }
+  .hero__spaces {
+    display: grid;
+    grid-template-columns: minmax(0, 38fr) minmax(0, 24fr) minmax(0, 38fr);
+    align-items: end;
+    gap: clamp(var(--space-1), 0.7vw, var(--space-3));
+    margin-block-start: var(--space-6);
+    --hero-photo-height: clamp(calc(2 * var(--space-10)), 33vw, calc(3.5 * var(--space-10)));
+  }
+
+  .hero__space-01 {
+    --hero-photo-scale: .83;
+    --hero-photo-cut: polygon(0 10%, 100% 0, 94% 100%, 0 100%);
+    --hero-photo-position: 48% center;
+    --hero-caption-rotation: -2deg;
+  }
+
+  .hero__space-02 {
+    --hero-photo-scale: 1;
+    --hero-photo-cut: polygon(10% 0, 100% 4%, 94% 100%, 0 100%);
+    --hero-photo-position: center 45%;
+    --hero-caption-rotation: 1deg;
+  }
+
+  .hero__space-03 {
+    --hero-photo-scale: .76;
+    --hero-photo-cut: polygon(8% 0, 100% 12%, 100% 100%, 0 100%);
+    --hero-photo-position: center 53%;
+    --hero-caption-rotation: -1deg;
+  }
+
+  .hero__spaces :global(.space-card__figure) { position: relative; }
+
+  .hero__spaces :global(.space-card__media) {
+    block-size: calc(var(--hero-photo-height) * var(--hero-photo-scale));
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: var(--hero-photo-position);
+    clip-path: var(--hero-photo-cut);
+  }
+
+  .hero__spaces :global(.space-card__caption) {
+    position: absolute;
+    inset-block-end: var(--space-3);
+    inset-inline-start: var(--space-3);
+    max-inline-size: calc(100% - var(--space-6) - 6%);
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-cream-100);
+    color: var(--color-text);
+    rotate: var(--hero-caption-rotation);
+  }
+
+  .hero__spaces :global(.space-card__number) {
+    color: inherit;
+  }
+
+  .hero__spaces :global(.space-card__title) {
+    color: inherit;
+    font: var(--font-weight-medium) var(--fs-sm)/var(--leading-snug) var(--font-serif);
+    overflow-wrap: anywhere;
+  }
+
+  .hero__spaces :global(.space-card__description) {
+    grid-column: 1 / -1;
+    color: inherit;
+    font: var(--fs-xs)/var(--leading-snug) var(--font-sans);
+  }
+
+  .hero__footer {
+    margin-block-start: var(--space-5);
+    padding-block-start: var(--space-3);
+    border-block-start: var(--border-thin);
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 640px) {
+    .hero__footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero__prompt { text-align: end; }
+  }
+
+  @media (width < 768px) {
+    .hero {
+      --hero-mobile-gap: clamp(var(--space-2), 2.5vw, var(--space-3));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: var(--space-3) var(--space-6);
+    }
+
+    .hero > :global(.container) {
+      display: grid;
+      grid-template-rows: auto auto auto;
+      align-content: start;
+      gap: var(--hero-mobile-gap);
+      padding-inline: clamp(var(--space-4), 4.5vw, calc(var(--space-4) + var(--space-1)));
+    }
+
+    .hero__masthead { row-gap: 0; }
+    .hero__title { margin-block-start: var(--space-4); }
+    .hero__eyebrow { letter-spacing: var(--tracking-wide); }
+    .hero__name { font-size: calc(1.28 * clamp(var(--fs-2xl), 11vw, var(--fs-3xl))); }
+    .hero__tagline { font-size: calc(1.24 * clamp(var(--fs-xl), 9vw, var(--fs-3xl))); }
+    .hero__intro { max-width: 44ch; margin-block-start: var(--space-3); }
+    .hero__intro p + p {
+      margin-block-start: calc((var(--space-2) + var(--space-3)) / 2);
+      color: var(--color-text);
+      font-size: var(--fs-sm);
+      line-height: 1.45;
+    }
+
+    .hero__spaces {
+      margin-block-start: calc(var(--space-5) - var(--hero-mobile-gap));
+    }
+
+    .hero__footer {
+      margin-block-start: var(--space-1);
+      padding-block-start: var(--space-2);
+    }
+  }
+
+  @media (width < 640px) {
+    .hero__spaces {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      --hero-photo-height: calc(1.2 * clamp(calc(var(--space-10) + var(--space-5)), 34vw, calc(2 * var(--space-10))));
+    }
+
+    .hero__space-01 {
+      grid-column: 1 / -1;
+      --hero-photo-scale: 1;
+    }
+
+    .hero__space-03 { --hero-photo-scale: .88; }
+
+    .hero__spaces :global(.space-card__caption) {
+      inset-inline-start: var(--space-2);
+      inset-block-end: var(--space-2);
+      max-inline-size: calc(100% - var(--space-5) - 6%);
+      column-gap: var(--space-1);
+      padding: calc(.75 * var(--space-1)) calc(.75 * var(--space-2));
+    }
+
+    .hero__spaces :global(.space-card__title) {
+      font-size: calc((var(--fs-xs) + var(--fs-sm)) / 2);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero { padding-block: var(--space-6); }
+
+    .hero__masthead {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .hero__masthead { align-items: end; }
+    .hero__eyebrow { grid-column: 1 / -1; }
+    .hero__title { grid-column: 1 / span 8; }
+    .hero__intro { grid-column: 9 / span 4; }
+
+    .hero__illustration {
+      display: block;
+      inline-size: var(--space-10);
+      max-width: 100%;
+      aspect-ratio: 3 / 2;
+      margin-block-end: var(--space-2);
+      margin-inline-start: auto;
+    }
+  }
+</style>

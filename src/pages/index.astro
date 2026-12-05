@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import WeeklyAgenda from "@/components/sections/WeeklyAgenda.astro";
+import GastronomySection from "@/components/sections/GastronomySection.astro";
+import AboutSection from "@/components/sections/AboutSection.astro";
+import LocationSection from "@/components/sections/LocationSection.astro";
+import { availableEventImages, events } from "@/data/events";
+---
+
+<BaseLayout
+  title="La Pirca"
+  description="Restobar cultural argentino. Gastronomía, música y encuentro. Sitio en construcción."
+>
+  <main id="contenido">
+    <Hero />
+    <WeeklyAgenda events={events} availableImages={availableEventImages} />
+    <GastronomySection />
+    <AboutSection />
+    <LocationSection />
+  </main>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg class:list={["carta__ornament", className]} viewBox="0 0 720 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  {Array.from({ length: 15 }, (_, index) => (
+    <path transform={`translate(${index * 48} 0)`} fill="currentColor" fill-rule="evenodd"
+      d="M0 10h8V6h8V2h16v4h8v4h8v4h-8v4h-8v4H16v-4H8v-4H0z M16 10h4V6h8v4h4v4h-4v4h-8v-4h-4z" />
+  ))}
+</svg>

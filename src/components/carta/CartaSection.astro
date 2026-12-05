@@ -1,0 +1,34 @@
+---
+import CartaItem from "@/components/carta/CartaItem.astro";
+import type { CartaCategory } from "@/types/carta";
+import { cartaAvailable, cartaOrder } from "@/utils/carta";
+
+interface Props {
+  category: CartaCategory;
+}
+
+const { category } = Astro.props;
+const heading = `carta-${category.id}`;
+const products = cartaAvailable(category.products);
+const groups = cartaOrder(category.groups ?? [])
+  .map((group) => ({ ...group, products: cartaAvailable(group.products) }))
+  .filter((group) => group.products.length > 0);
+---
+
+<section class="carta__section" aria-labelledby={heading} style={{ "--carta-paper": category.visual.background, "--carta-ink": category.visual.foreground }}>
+  <h2 class="carta__heading" id={heading}>{category.name}</h2>
+  {category.subtitle && <p class="carta__subtitle">{category.subtitle}</p>}
+  {products.length > 0 && (
+    <ul class="carta__products" role="list">
+      {products.map((product) => <CartaItem product={product} />)}
+    </ul>
+  )}
+  {groups.map((group) => (
+    <div class="carta__group">
+      <h3 id={`carta-${category.id}-${group.id}`}>{group.name}</h3>
+      <ul class="carta__products" role="list" aria-labelledby={`carta-${category.id}-${group.id}`}>
+        {group.products.map((product) => <CartaItem product={product} />)}
+      </ul>
+    </div>
+  ))}
+</section>

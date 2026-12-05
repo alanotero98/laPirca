@@ -1,0 +1,93 @@
+---
+import AgendaHeader from "@/components/agenda/AgendaHeader.astro";
+import EventRow from "@/components/agenda/EventRow.astro";
+import ReservationModal from "@/components/agenda/ReservationModal.astro";
+import type { AgendaEvent } from "@/types";
+import { formatAgendaRange } from "@/utils/agendaDates";
+
+interface Props {
+  events: readonly AgendaEvent[];
+  availableImages?: ReadonlySet<string>;
+  id?: string;
+}
+
+const { events, availableImages, id = "agenda" } = Astro.props;
+const headingId = `${id}-title`;
+const dialogId = `${id}-reservation`;
+const program = events.map((event) => ({ event, date: new Date(event.startsAt) }))
+  .sort((a, b) => a.date.getTime() - b.date.getTime());
+const first = program[0];
+const last = program.at(-1);
+const dateRange = first && last ? formatAgendaRange(first.date, last.date) : "";
+const featured = program.find(({ event }) => event.featured && event.status !== "cancelled");
+const lineup = program.filter((entry) => entry !== featured);
+const imageFor = (event: AgendaEvent) => availableImages?.has(event.image) ? event.image : undefined;
+
+---
+
+<section class="weekly-agenda" id={id} aria-labelledby={headingId}>
+  <div class="weekly-agenda__inner">
+    <AgendaHeader headingId={headingId} dateRange={dateRange} demo={events.some((event) => event.status === "demo")} />
+    {program.length ? (
+      <>
+        {featured && <EventRow featured event={featured.event} imageSrc={imageFor(featured.event)} dialogId={dialogId} />}
+        {lineup.length > 0 && (
+          <ul class:list={["weekly-agenda__program", { "weekly-agenda__program--split": lineup.length > 1 }]}
+            style={{ "--agenda-rows": Math.ceil(lineup.length / 2) }} role="list" aria-label="Programación semanal">
+            {lineup.map(({ event }) => (
+              <li><EventRow event={event} imageSrc={imageFor(event)} dialogId={dialogId} /></li>
+            ))}
+          </ul>
+        )}
+        <ReservationModal id={dialogId} />
+      </>
+    ) : <p>No hay eventos anunciados para esta semana.</p>}
+  </div>
+</section>
+
+<style>
+  .weekly-agenda {
+    --agenda-green: var(--color-agenda-green);
+    --agenda-cream: var(--color-agenda-cream);
+    --agenda-ochre: var(--color-agenda-ochre);
+    --agenda-rule: color-mix(in srgb, var(--color-agenda-rule) 65%, transparent);
+    --agenda-font-condensed: "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", var(--font-sans);
+    --agenda-tap-size: calc(var(--space-6) + var(--space-3));
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(var(--space-6), 4vw, var(--space-8));
+    background: var(--agenda-green);
+    color: var(--agenda-cream);
+  }
+
+  .weekly-agenda__inner {
+    inline-size: 100%;
+    max-inline-size: 82.5rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .weekly-agenda__program { border-block-end: 1px solid var(--agenda-rule); }
+  .weekly-agenda__program > li { max-inline-size: none; }
+
+  @media (min-width: 70rem) {
+    .weekly-agenda__program--split {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(var(--agenda-rows), auto);
+      grid-auto-flow: column;
+      column-gap: clamp(var(--space-6), 4vw, var(--space-8));
+    }
+
+    .weekly-agenda__program--split::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 50%;
+      border-inline-start: 1px solid var(--agenda-rule);
+    }
+
+    .weekly-agenda__program > li { display: grid; }
+  }
+</style>

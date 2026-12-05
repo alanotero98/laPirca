@@ -1,0 +1,176 @@
+---
+import ReservationForm from "@/components/agenda/ReservationForm.astro";
+import ReservationSuccess from "@/components/agenda/ReservationSuccess.astro";
+
+interface Props { id: string; }
+const { id } = Astro.props;
+---
+
+<dialog class="reservation-modal" id={id} aria-labelledby={`${id}-heading`} data-reservation-dialog>
+  <div class="reservation-modal__content">
+    <header class="reservation-modal__header">
+      <h2 id={`${id}-heading`} tabindex="-1" data-reservation-heading>Reservar lugar</h2>
+      <button class="reservation-modal__close" type="button" aria-label="Cerrar reserva" data-reservation-close>×</button>
+    </header>
+    <div class="reservation-modal__media" data-reservation-media>
+      <img data-reservation-image alt="" width="480" height="270" hidden />
+      <span data-reservation-placeholder>Fotografía no disponible</span>
+    </div>
+    <div class="reservation-modal__summary">
+      <h3 data-event-title></h3>
+      <p data-event-description></p>
+      <time data-event-date></time>
+      <p data-event-admission></p>
+    </div>
+    <ReservationForm />
+    <ReservationSuccess />
+  </div>
+</dialog>
+
+<script>
+  import type { ReservationRequest } from "@/types/reservation";
+  import { normalizeArgentineMobile } from "@/utils/phone";
+
+  document.querySelectorAll<HTMLDialogElement>("[data-reservation-dialog]").forEach((dialog) => {
+    const agenda = dialog.closest("section");
+    const form = dialog.querySelector<HTMLFormElement>("[data-reservation-form]")!;
+    const heading = dialog.querySelector<HTMLElement>("[data-reservation-heading]")!;
+    const success = dialog.querySelector<HTMLElement>("[data-reservation-success]")!;
+    const image = dialog.querySelector<HTMLImageElement>("[data-reservation-image]")!;
+    const placeholder = dialog.querySelector<HTMLElement>("[data-reservation-placeholder]")!;
+    const date = dialog.querySelector<HTMLTimeElement>("[data-event-date]")!;
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const fields = [field("firstName"), field("lastName"), field("email"), field("phone")];
+    const [firstName, lastName, email, phone] = fields;
+    let opener: HTMLButtonElement | undefined;
+    let eventId: string | undefined;
+    let previousOverflow = "";
+    let pressedBackdrop = false;
+    const viewport = window.visualViewport;
+
+    function fitViewport() {
+      if (!viewport || !dialog.open) return;
+      dialog.style.setProperty("--reservation-viewport", `${viewport.height}px`);
+      dialog.style.setProperty("--reservation-top", `${viewport.offsetTop}px`);
+      dialog.style.setProperty("--reservation-bottom", `${Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)}px`);
+    }
+
+    viewport?.addEventListener("resize", fitViewport);
+    viewport?.addEventListener("scroll", fitViewport);
+
+    function resetForm() {
+      form.reset();
+      fields.forEach((input) => input.setCustomValidity(""));
+      success.hidden = true;
+      form.hidden = false;
+    }
+
+    agenda?.addEventListener("click", (click) => {
+      if (!(click.target instanceof Element)) return;
+      const button = click.target.closest<HTMLButtonElement>("[data-reservation-trigger]");
+      if (!button || button.getAttribute("aria-controls") !== dialog.id || dialog.open) return;
+
+      opener = button;
+      eventId = button.dataset.id;
+      resetForm();
+      for (const key of ["title", "description", "admission"] as const) {
+        const element = dialog.querySelector<HTMLElement>(`[data-event-${key}]`)!;
+        element.textContent = button.dataset[key] ?? "";
+        element.hidden = !element.textContent;
+      }
+      date.dateTime = button.dataset.startsAt ?? "";
+      date.textContent = button.dataset.dateLabel ?? "";
+      image.hidden = !button.dataset.image;
+      placeholder.hidden = !image.hidden;
+      image.alt = button.dataset.imageAlt ?? "";
+      if (button.dataset.image) image.src = button.dataset.image;
+      else image.removeAttribute("src");
+
+      previousOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = "hidden";
+      dialog.showModal();
+      fitViewport();
+      dialog.scrollTop = 0;
+      heading.focus({ preventScroll: true });
+    });
+
+    dialog.querySelector("[data-reservation-close]")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("pointerdown", (event) => { pressedBackdrop = event.target === dialog; });
+    dialog.addEventListener("click", (event) => {
+      if (pressedBackdrop && event.target === dialog) dialog.close();
+      pressedBackdrop = false;
+    });
+    dialog.addEventListener("close", () => {
+      document.documentElement.style.overflow = previousOverflow;
+      resetForm();
+      eventId = undefined;
+      opener?.focus({ preventScroll: true });
+      opener = undefined;
+    });
+
+    fields.forEach((input) => input.addEventListener("input", () => input.setCustomValidity("")));
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      fields.forEach((input) => input.setCustomValidity(""));
+      const normalizedPhone = normalizeArgentineMobile(phone.value);
+      if (!firstName.value.trim()) firstName.setCustomValidity("Ingresá tu nombre.");
+      if (!lastName.value.trim()) lastName.setCustomValidity("Ingresá tu apellido.");
+      if (!email.validity.valid) email.setCustomValidity("Ingresá un correo electrónico válido.");
+      if (!normalizedPhone) phone.setCustomValidity("Ingresá un celular argentino de 10 dígitos, con código de área, sin el 0 ni el 15.");
+      if (!form.reportValidity() || !eventId || !normalizedPhone) return;
+
+      simulateReservation({ eventId, firstName: firstName.value.trim(), lastName: lastName.value.trim(), email: email.value.trim(), phone: normalizedPhone });
+    });
+
+    function simulateReservation(_request: ReservationRequest) {
+      form.reset();
+      form.hidden = true;
+      success.hidden = false;
+      success.querySelector<HTMLElement>("[data-success-heading]")?.focus();
+    }
+  });
+</script>
+
+<style>
+  .reservation-modal {
+    position: fixed;
+    inset: 0;
+    inset-block: var(--reservation-top, 0px) var(--reservation-bottom, 0px);
+    margin: auto;
+    padding: 0;
+    inline-size: min(calc(100% - var(--space-4)), calc(var(--container-narrow) * 5 / 6));
+    max-block-size: calc(var(--reservation-viewport, 100dvh) - var(--space-4));
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: var(--border-thin);
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+  .reservation-modal::backdrop { background: color-mix(in srgb, var(--color-green-900) 72%, transparent); }
+  .reservation-modal__content {
+    display: grid;
+    position: relative;
+    isolation: isolate;
+    gap: var(--space-4);
+    padding: clamp(var(--space-4), 4vw, var(--space-6));
+  }
+  .reservation-modal__content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/images/hero/paper.jpg") center / cover;
+    mix-blend-mode: multiply;
+    opacity: 0.30;
+  }
+  .reservation-modal__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+  .reservation-modal__header h2 { font-style: italic; }
+  .reservation-modal__close { min-inline-size: var(--agenda-tap-size); min-block-size: var(--agenda-tap-size); font-size: var(--fs-xl); }
+  .reservation-modal__media { display: grid; place-items: center; background: var(--color-cream-200); color: var(--color-text-muted); }
+  .reservation-modal__media img { inline-size: 100%; block-size: auto; aspect-ratio: 16 / 7; object-fit: cover; }
+  .reservation-modal__media span { padding: var(--space-3); font-size: var(--fs-sm); }
+  .reservation-modal__summary { display: grid; gap: var(--space-1); }
+  .reservation-modal__summary time { color: var(--color-terracotta-600); font-weight: var(--font-weight-bold); }
+  .reservation-modal :global([hidden]) { display: none; }
+</style>

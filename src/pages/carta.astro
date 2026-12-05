@@ -1,0 +1,18 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Carta from "@/components/carta/Carta.astro";
+import data from "@/data/carta.json";
+import type { CartaCategory, CartaDividerKind } from "@/types/carta";
+
+const dividerKinds = new Map<string, CartaDividerKind>([
+  ["stepped", "stepped"], ["irregular", "irregular"], ["ornamental", "ornamental"],
+]);
+const categories: CartaCategory[] = data.map(({ visual, ...category }) => ({
+  ...category,
+  visual: { ...visual, divider: dividerKinds.get(visual.divider ?? "") },
+}));
+---
+
+<BaseLayout title="Carta" description="La carta de La Pirca, restobar cultural en Berazategui." class="carta-page">
+  <Carta categories={categories} />
+</BaseLayout>

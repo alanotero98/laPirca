@@ -1,0 +1,293 @@
+.carta-page {
+  --carta-exterior: #252420;
+  background: var(--carta-exterior);
+  isolation: isolate;
+}
+
+.carta-page::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: url("/images/hero/paper.jpg") center / cover;
+  opacity: .035;
+  pointer-events: none;
+}
+
+.carta-layout {
+  --carta-max: 45rem;
+  --carta-nav-height: var(--space-8);
+  --carta-anchor-offset: var(--carta-nav-height);
+}
+
+.carta-nav {
+  position: sticky;
+  inset-block-start: var(--site-header-height);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--carta-nav-height);
+  max-inline-size: var(--carta-max);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+  background: var(--carta-exterior);
+  color: var(--color-agenda-cream);
+  font-size: var(--fs-sm);
+  line-height: var(--leading-snug);
+}
+
+.carta-nav__masthead,
+.carta-nav__index { display: none; }
+
+.carta-nav a { text-decoration: none; }
+.carta-nav a:hover { color: var(--color-agenda-ochre); }
+.carta-nav :focus-visible { outline-color: var(--color-agenda-ochre); }
+
+.carta-nav__picker {
+  display: flex;
+  flex: 1;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.carta-nav__picker select,
+.carta-nav__picker button {
+  min-block-size: calc(var(--space-6) + var(--space-3));
+  padding-inline: var(--space-2);
+  border: var(--border-thin);
+  border-color: var(--color-agenda-rule);
+  border-radius: 0;
+  background: var(--carta-exterior);
+  color: inherit;
+  font: inherit;
+}
+
+.carta-nav__picker select { flex: 1; min-inline-size: 0; }
+
+@media (min-width: 72rem) {
+  .carta-layout {
+    --carta-anchor-offset: 0px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--carta-max)) minmax(0, 1fr);
+    grid-template-areas: "sidebar sheet .";
+    align-items: start;
+  }
+
+  .carta { grid-area: sheet; }
+
+  .carta-nav {
+    grid-area: sidebar;
+    inset-block-start: calc(var(--site-header-height) + var(--space-5));
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+    max-block-size: calc(100dvh - var(--site-header-height) - 2 * var(--space-5));
+    justify-self: end;
+    max-inline-size: calc(100% - var(--space-4));
+    margin-inline: 0;
+    padding-inline: var(--space-4) var(--space-5);
+    background: none;
+  }
+
+  .carta-nav__masthead {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .carta-nav__masthead img { inline-size: var(--space-8); }
+  .carta-nav__masthead p { color: inherit; }
+
+  .carta-nav__index {
+    display: grid;
+    gap: var(--space-1);
+    min-block-size: 0;
+    overflow-y: auto;
+  }
+
+  .carta-nav__index a {
+    display: block;
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
+    border-inline-start: 1px solid transparent;
+  }
+
+  .carta-nav__index a:focus-visible { outline-offset: -2px; }
+  .carta-nav [aria-current="location"] {
+    border-inline-start-color: var(--color-agenda-ochre);
+    color: var(--color-agenda-ochre);
+  }
+
+  .carta-nav__back {
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--color-agenda-rule);
+  }
+
+  .carta-nav__picker { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carta-nav a { transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
+}
+
+.carta {
+  --carta-product-gap: var(--space-5);
+  --carta-description-gap: calc(var(--space-1) + 0.0625rem);
+  --carta-product-leading: 1.25;
+  --carta-description-leading: 1.4;
+  --carta-inset: clamp(var(--space-5), 7vw, var(--space-8));
+  --carta-section-inset: clamp(1.25rem, 5vw, 1.5rem);
+  --carta-section-start: clamp(var(--space-6), 8vw, 3.5rem);
+  --carta-section-end: clamp(var(--space-6), 7vw, var(--space-7));
+  --carta-heading-gap: 1.75rem;
+  --carta-heading-size: clamp(1.875rem, 5.8vw, 3rem);
+  --carta-product-size: clamp(1.5rem, 3.6vw, 1.75rem);
+  --carta-description-size: clamp(var(--fs-xs), 1.6vw, var(--fs-sm));
+  --carta-cream: #e8d5bd;
+  --carta-terracotta: #a44730;
+  --carta-footer-paper: #202622;
+  --carta-condensed: "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", var(--font-sans);
+  --carta-serif: var(--font-serif);
+  width: 100%;
+  max-width: var(--carta-max);
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 48rem) {
+  .carta { --carta-section-inset: clamp(var(--space-7), 5vw, 3.5rem); }
+}
+
+.carta__cover,
+.carta__section,
+.carta__footer { padding-inline: var(--carta-inset); }
+
+.carta__cover {
+  padding-block: var(--space-4) var(--space-2);
+  background: var(--carta-paper, var(--carta-terracotta));
+  color: var(--carta-cream);
+  text-align: center;
+}
+
+.carta h1,
+.carta h2 {
+  color: inherit;
+  font-family: var(--carta-condensed);
+  font-weight: var(--font-weight-black);
+  line-height: .95;
+  text-transform: uppercase;
+}
+
+.carta h1 { font-size: var(--fs-display); }
+.carta h2 { font-size: var(--carta-heading-size); }
+.carta__cover .carta__ornament { margin-block-start: var(--space-4); }
+
+.carta a:hover { color: inherit; text-decoration-thickness: 2px; }
+.carta a:focus-visible { outline-color: currentColor; }
+
+.carta__section {
+  scroll-margin-block-start: var(--carta-anchor-offset);
+  padding-block: var(--carta-section-start) var(--carta-section-end);
+  padding-inline: var(--carta-section-inset);
+  background: var(--carta-paper);
+  color: var(--carta-ink);
+}
+
+.carta__subtitle {
+  margin-block-start: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-wide);
+}
+
+.carta__products {
+  display: grid;
+  gap: var(--carta-product-gap);
+  margin-block-start: var(--carta-heading-gap);
+}
+
+.carta__item,
+.carta__variant { max-inline-size: none; }
+
+.carta__line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: var(--carta-product-size)/var(--carta-product-leading) var(--carta-serif);
+}
+
+.carta__price {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.carta__description,
+.carta__note { margin-block-start: var(--carta-description-gap); }
+
+.carta__description,
+.carta__variant {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.carta__description {
+  font-size: var(--carta-description-size);
+  line-height: var(--carta-description-leading);
+}
+
+.carta__note { font: italic var(--fs-sm)/var(--leading-snug) var(--carta-serif); }
+.carta__variant { line-height: var(--leading-tight); }
+.carta__variants { margin-block-start: var(--space-2); }
+.carta__variant + .carta__variant { margin-block-start: var(--space-1); }
+
+.carta__group { margin-block-start: var(--space-6); }
+.carta__group h3 {
+  color: inherit;
+  font: italic var(--fs-xl)/var(--leading-snug) var(--carta-serif);
+}
+
+.carta__divider { background: var(--carta-lower); }
+.carta__divider > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(var(--space-4), 4vw, var(--space-6));
+  fill: var(--carta-upper);
+}
+
+.carta__divider-band {
+  background: var(--carta-terracotta);
+  color: var(--carta-cream);
+  padding-block: var(--space-2);
+}
+
+.carta__ornament {
+  inline-size: 100%;
+  block-size: clamp(var(--space-3), 3vw, var(--space-5));
+}
+
+.carta__footer {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  color: var(--carta-cream);
+  background: var(--carta-footer-paper);
+  text-align: center;
+}
+
+.carta__signature { font: italic var(--fs-xl)/var(--leading-tight) var(--font-serif); }
+.carta__manifesto {
+  font: var(--font-weight-black) var(--fs-md)/var(--leading-snug) var(--carta-condensed);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.carta__manifesto em {
+  font: italic var(--fs-lg)/var(--leading-snug) var(--font-serif);
+  text-transform: none;
+}
+.carta__footer address { font: var(--fs-sm)/var(--leading-normal) var(--font-sans); }
